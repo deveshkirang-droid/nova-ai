@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>NOVA AI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: #101827;
+      color: white;
+      text-align: center;
+    }
+    h1 { color: #38bdf8; }
+    #chat {
+      height: 65vh;
+      overflow-y: auto;
+      padding: 15px;
+    }
+    .message {
+      background: #263449;
+      padding: 12px;
+      margin: 10px;
+      border-radius: 12px;
+      text-align: left;
+    }
+    input {
+      width: 65%;
+      padding: 13px;
+      border-radius: 10px;
+      border: none;
+    }
+    button {
+      padding: 13px;
+      background: #0ea5e9;
+      color: white;
+      border: none;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🤖 NOVA AI</h1>
+  <p>Your Personal AI Assistant</p>
+
+  <div id="chat"></div>
+
+  <input id="userInput" placeholder="Ask NOVA anything...">
+  <button onclick="sendMessage()">Send</button>
+
+  <script>
+    function sendMessage() {
+      let input = document.getElementById("userInput");
+      let message = input.value.trim();
+
+      if (!message) return;
+
+      let chat = document.getElementById("chat");
+
+      chat.innerHTML +=
+        `<div class="message"><b>You:</b> ${escapeHTML(message)}</div>`;
+
+      chat.innerHTML +=
+        `<div class="message"><b>NOVA:</b> Hello! I'm NOVA. My AI brain is coming soon!</div>`;
+
+      input.value = "";
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function escapeHTML(text) {
+      return text.replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;",
+        '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+  </script>
+</body>
+</html>
